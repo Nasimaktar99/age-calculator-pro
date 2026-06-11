@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Age Calculator Pro</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+      :root {
+        --primary: #4F46E5;
+        --primary-hover: #4338CA;
+        --bg: #F3F4F6;
+        --card-bg: #FFFFFF;
+        --text-main: #1F2937;
+        --text-muted: #6B7280;
+        --border: #D1D5DB;
+      }
+      
+      body {
+        font-family: 'Poppins', sans-serif;
+        background-color: var(--bg);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+        margin: 0;
+        padding: 20px;
+        box-sizing: border-box;
+      }
+      
+      .calculator-card {
+        background-color: var(--card-bg);
+        padding: 35px 30px;
+        border-radius: 20px;
+        box-shadow: 0 15px 35px rgba(0,0,0,0.08);
+        max-width: 420px;
+        width: 100%;
+      }
+      
+      /* Modern Gradient Heading */
+      .main-title {
+        font-size: 28px;
+        text-align: center;
+        margin: 0 0 5px 0;
+        background: linear-gradient(135deg, #4F46E5, #EC4899);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        font-weight: 700;
+      }
+      
+      /* Elegant Subtitle & Link */
+      .subtitle {
+        text-align: center;
+        color: var(--text-muted);
+        font-size: 14px;
+        margin: 0 0 30px 0;
+        font-weight: 400;
+      }
+      
+      .author-link {
+        color: #4F46E5;
+        text-decoration: none;
+        font-weight: 600;
+        transition: color 0.3s ease;
+      }
+      
+      .author-link:hover {
+        color: #EC4899;
+      }
+      
+      .input-group {
+        margin-bottom: 22px;
+      }
+      
+      /* Colorful & Stylish Labels */
+      .input-group label {
+        display: block;
+        margin-bottom: 8px;
+        background: linear-gradient(90deg, #059669, #0284C7);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        font-weight: 700;
+        font-size: 15px;
+        letter-spacing: 0.5px;
+      }
+      
+      input[type="date"] {
+        width: 100%;
+        padding: 12px 15px;
+        border: 2px solid #E5E7EB;
+        border-radius: 10px;
+        font-size: 16px;
+        color: var(--text-main);
+        font-family: 'Poppins', sans-serif;
+        box-sizing: border-box;
+        background-color: #FAFAFA;
+        transition: all 0.3s;
+        cursor: pointer;
+      }
+      
+      input[type="date"]:focus {
+        outline: none;
+        border-color: var(--primary);
+        background-color: #FFF;
+        box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1);
+      }
+      
+      button {
+        width: 100%;
+        padding: 15px;
+        background: linear-gradient(135deg, #4F46E5, #3730A3);
+        color: white;
+        border: none;
+        border-radius: 10px;
+        font-size: 16px;
+        font-weight: 700;
+        font-family: 'Poppins', sans-serif;
+        cursor: pointer;
+        transition: transform 0.2s, box-shadow 0.2s;
+        margin-top: 10px;
+        letter-spacing: 0.5px;
+      }
+      
+      button:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 20px rgba(79, 70, 229, 0.3);
+      }
+      
+      button:active {
+        transform: translateY(0);
+      }
+      
+      .results {
+        margin-top: 25px;
+        display: none;
+        animation: fadeIn 0.5s ease;
+      }
+      
+      @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(-10px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+      
+      .result-box {
+        background-color: #EEF2FF;
+        border-left: 4px solid var(--primary);
+        padding: 15px;
+        border-radius: 10px;
+        margin-bottom: 12px;
+      }
+      
+      .result-title {
+        font-size: 12px;
+        color: var(--text-muted);
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        margin-bottom: 5px;
+        font-weight: 700;
+      }
+      
+      .result-value {
+        font-size: 18px;
+        color: var(--text-main);
+      }
+      
+      .result-value b {
+        color: var(--primary);
+        font-size: 20px;
+        font-weight: 700;
+      }
+      
+      .highlight-box {
+        background-color: #FFFBEB;
+        border-left-color: #F59E0B;
+      }
+      .highlight-box .result-value b {
+        color: #D97706;
+      }
+      
+    </style>
+  </head>
+  <body>
+
+    <div class="calculator-card">
+      <h1 class="main-title">Age Calculator Pro</h1>
+      <p class="subtitle">Developed by <a href="https://www.facebook.com/NasimAktar786" target="_blank" class="author-link">Nasim Aktar</a></p>
+
+      <div class="input-group">
+        <label for="dob">Date of Birth</label>
+        <input type="date" id="dob" required>
+      </div>
+
+      <div class="input-group">
+        <label for="toDate">Calculate Age As Of</label>
+        <input type="date" id="toDate" required>
+      </div>
+
+      <button onclick="calculateAge()">Calculate Age</button>
+
+      <div id="resultsBox" class="results">
+        
+        <div class="result-box">
+          <div class="result-title">Exact Age</div>
+          <div class="result-value" id="ymdOutput">--</div>
+        </div>
+
+        <div class="result-box">
+          <div class="result-title">Total Months</div>
+          <div class="result-value" id="totalMonthsOutput">--</div>
+        </div>
+
+        <div class="result-box">
+          <div class="result-title">Total Weeks</div>
+          <div class="result-value" id="totalWeeksOutput">--</div>
+        </div>
+
+        <div class="result-box highlight-box">
+          <div class="result-title">Next Birthday In</div>
+          <div class="result-value" id="nextBdayOutput">--</div>
+        </div>
+
+      </div>
+    </div>
+
+    <script>
+      document.addEventListener('DOMContentLoaded', () => {
+        const today = new Date();
+        const localDate = new Date(today.getTime() - (today.getTimezoneOffset() * 60000))
+                          .toISOString().split('T')[0];
+        document.getElementById('toDate').value = localDate;
+      });
+
+      function calculateAge() {
+        const dobInput = document.getElementById('dob').value;
+        const toDateInput = document.getElementById('toDate').value;
+
+        if (!dobInput || !toDateInput) {
+          alert("Please select both dates.");
+          return;
+        }
+
+        const d1 = new Date(dobInput);
+        const d2 = new Date(toDateInput);
+
+        if (d1 > d2) {
+          alert("Date of Birth cannot be after the calculation date.");
+          return;
+        }
+
+        let y1 = d1.getFullYear();
+        let m1 = d1.getMonth();
+        let day1 = d1.getDate();
+
+        let y2 = d2.getFullYear();
+        let m2 = d2.getMonth();
+        let day2 = d2.getDate();
+
+        let yDiff = y2 - y1;
+        let mDiff = m2 - m1;
+        let dDiff = day2 - day1;
+
+        if (dDiff < 0) {
+          mDiff--;
+          const daysInPrevMonth = new Date(y2, m2, 0).getDate();
+          dDiff += daysInPrevMonth;
+        }
+
+        if (mDiff < 0) {
+          yDiff--;
+          mDiff += 12;
+        }
+
+        const totalMonths = (yDiff * 12) + mDiff;
+
+        const utc1 = Date.UTC(d1.getFullYear(), d1.getMonth(), d1.getDate());
+        const utc2 = Date.UTC(d2.getFullYear(), d2.getMonth(), d2.getDate());
+        const timeDiff = Math.abs(utc2 - utc1);
+        const totalDays = Math.floor(timeDiff / (1000 * 3600 * 24));
+        
+        const totalWeeks = Math.floor(totalDays / 7);
+        const remainingDaysForWeeks = totalDays % 7;
+
+        let nextBday = new Date(d1.getFullYear(), d1.getMonth(), d1.getDate());
+        nextBday.setFullYear(y2); 
+        
+        if (nextBday < d2 && (nextBday.getTime() !== d2.getTime())) {
+          nextBday.setFullYear(y2 + 1);
+        }
+        
+        const utcBday = Date.UTC(nextBday.getFullYear(), nextBday.getMonth(), nextBday.getDate());
+        const daysToNextBday = Math.floor((utcBday - utc2) / (1000 * 3600 * 24));
+
+        let nextBdayText = "";
+        if (daysToNextBday === 0) {
+          nextBdayText = "<b>Today!</b> Happy Birthday! 🎉";
+        } else {
+          nextBdayText = `<b>${daysToNextBday}</b> Days`;
+        }
+
+        document.getElementById('ymdOutput').innerHTML = `<b>${yDiff}</b> Years, <b>${mDiff}</b> Months, <b>${dDiff}</b> Days`;
+        document.getElementById('totalMonthsOutput').innerHTML = `<b>${totalMonths}</b> Months and <b>${dDiff}</b> Days`;
+        document.getElementById('totalWeeksOutput').innerHTML = `<b>${totalWeeks}</b> Weeks and <b>${remainingDaysForWeeks}</b> Days`;
+        document.getElementById('nextBdayOutput').innerHTML = nextBdayText;
+
+        document.getElementById('resultsBox').style.display = 'block';
+      }
+    </script>
+  </body>
+</html>
